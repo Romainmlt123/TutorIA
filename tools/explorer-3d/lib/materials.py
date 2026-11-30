@@ -224,7 +224,7 @@ def grass(shore=None, extent=3.6, vivid=False):
 
 
 def meadow_map(shore, extent, quiet=None):
-    """Herbe des cartes de région pré-rendues (region_tiles.py), vue à 224 px/m : seulement des
+    """Herbe des cartes de région pré-rendues (region_tiles.py), vue à 280 px/m : seulement des
     variations larges (zones sèches, trèfle, teinte), aucun détail plus fin que 2 px à l'écran, et
     une couleur plus douce que l'herbe de l'île cuite. `quiet` : (image, x0, y0, largeur, hauteur) en
     mètres de Blender, rouge = chemin, vert = points de niveau, bleu = clairières ; l'herbe y est plus
