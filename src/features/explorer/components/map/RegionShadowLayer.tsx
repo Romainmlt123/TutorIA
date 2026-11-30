@@ -19,13 +19,13 @@ import type { MapTiles } from '../../tiles';
  * de pixels, puis agrandi : des ombres et des contours doux n'y perdent presque rien.
  */
 const BUDGET_PIXELS = 20_000_000;
-const MIN_RATIO = 0.15;
 
 /** Part de la résolution de l'écran à laquelle dessiner un SVG de `width` × `height` dp. */
 export function renderRatio(width: number, height: number, density: number): number {
   const pixels = width * height * density * density;
   if (pixels <= BUDGET_PIXELS) return 1;
-  return Math.max(MIN_RATIO, Math.sqrt(BUDGET_PIXELS / pixels));
+  // Aucun plancher : sur un très grand écran, le budget prime sur la netteté d'une ombre.
+  return Math.sqrt(BUDGET_PIXELS / pixels);
 }
 
 const EMPTY_LAND: readonly RegionPoint[] = [];

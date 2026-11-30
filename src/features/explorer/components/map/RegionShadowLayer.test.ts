@@ -12,7 +12,11 @@ describe('renderRatio', () => {
     expect(6080 * ratio * 2.6 * (6420 * ratio * 2.6)).toBeLessThanOrEqual(20_000_000);
   });
 
-  it('ne descend jamais sous le plancher de résolution', () => {
-    expect(renderRatio(60000, 60000, 3)).toBe(0.15);
+  it('tient dans le budget même sur une très grande tablette', () => {
+    // Environ 19 000 × 20 000 dp à 2 pixels par dp : bien au-delà de ce que le plancher permettait.
+    const ratio = renderRatio(19000, 20000, 2);
+    expect(ratio).toBeGreaterThan(0);
+    // Au budget près : l'arrondi des nombres décimaux peut le dépasser d'un pixel sur dix millions.
+    expect(19000 * ratio * 2 * (20000 * ratio * 2)).toBeLessThanOrEqual(20_000_000 * 1.000001);
   });
 });
