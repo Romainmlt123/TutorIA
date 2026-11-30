@@ -40,7 +40,8 @@ CITY_CENTERS = list(CITY_SITES.values())
 # --- La scène de l'île, sans ses cuissons -------------------------------------------------------
 ISLAND = os.path.join(HERE, "island_maths.py")
 MARKER = "# --- fin de la construction des accessoires"
-ns = {"__file__": ISLAND, "__name__": "island_maths"}
+# La carte régionale a ses propres villages : les hameaux de l'île ne font pas partie de sa scène.
+ns = {"__file__": ISLAND, "__name__": "island_maths", "INCLUDE_HAMLETS": False}
 exec(compile(open(ISLAND).read().split(MARKER)[0], ISLAND, "exec"), ns)
 geo, M, bake, app, edge = ns["geo"], ns["M"], ns["bake"], ns["app"], ns["edge"]
 mapwater = ns["mapwater"]

@@ -532,7 +532,8 @@ def place_hamlets():
         print(f"HAMEAU {region['id']} maisons={len(sites)} lanternes=1", flush=True)
 
 
-place_hamlets()
+if globals().get("INCLUDE_HAMLETS", True):
+    place_hamlets()
 for name, region_id, x, z, water_margin, bank_margin, overlap in placement_records:
     print(f"PLACEMENT {name} région={region_id} x={x:.2f} z={z:.2f} "
           f"eau={water_margin:.3f} berge={bank_margin:.3f} masquage={overlap:.1%}", flush=True)
