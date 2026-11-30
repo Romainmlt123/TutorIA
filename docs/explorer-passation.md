@@ -167,7 +167,7 @@ Ils reprennent ceux du rapport d'origine de Romain (`docs/explorer_compte_rendu.
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Île (GLB)            | ≤ 1 500 000 octets ; ≤ 40 000 triangles à l'écran ; ≤ 30 appels de dessin                                                     |
 | Avatar               | ≤ 5 000 triangles par tenue affichée (8 000 au plus si Romain l'accepte) ; ≤ 30 os ; ≤ 600 Ko avec ses animations             |
-| Carte d'une région   | ≤ 2 000 000 octets (tuiles, sous-couche et tronçons) ; ≤ 100 tuiles. Aujourd'hui : 85 tuiles, ≈ 1,15 Mo                       |
+| Carte d'une région   | ≤ 2 600 000 octets compressés hors contexte ; ≤ 160 tuiles ; ≤ 200 000 000 octets décodés, contexte compris                   |
 | Sprites des niveaux  | ≤ 150 Ko. Aujourd'hui : ≈ 99 Ko                                                                                               |
 | Scène entière        | < 50 appels de dessin, passes de post comprises                                                                               |
 | Cadence              | 60 images/s au plus, 30 au repos, 0 avec « Réduire les animations » ; p95 ≤ 16,7 ms sur un Android milieu de gamme            |
@@ -176,11 +176,14 @@ Ils reprennent ceux du rapport d'origine de Romain (`docs/explorer_compte_rendu.
 | Textures dans un GLB | JPEG ou PNG seulement (expo-gl)                                                                                               |
 
 -------------------- | ------------------------------------------------------------------------------------------------------- |
-| Carte d'une région | ≤ 2 000 000 octets (tuiles, sous-couche et tronçons) ; ≤ 100 tuiles. Aujourd'hui : 85 tuiles, ≈ 1,15 Mo |
+| Carte d'une région | ≤ 2 600 000 octets compressés hors contexte ; ≤ 160 tuiles ; ≤ 200 000 000 octets décodés, contexte compris |
 | Sprites des niveaux | ≤ 150 Ko. Aujourd'hui : ≈ 99 Ko |
 | Cadence | 60 images/s au plus, 30 au repos, 0 avec « Réduire les animations » |
 | Défilement | aucun commit React, aucun montage pendant que la carte bouge |
 | Textures dans un GLB | JPEG ou PNG seulement (expo-gl) |
+
+Nombres, à 280 px/m et 64 échantillons : 124 tuiles et 42 tronçons, 1 926 010 octets compressés
+hors contexte (2 052 866 octets avec le contexte inchangé) et 153 683 468 octets décodés.
 
 ---
 
@@ -204,7 +207,7 @@ Blender : node_sprites.py ──▶ sprite_pack.py ──▶ assets/explorer/spr
 ### 4.2 Projection (plan image)
 
 - Coordonnées : `x` vers la droite, `z` vers la caméra, `y` vers le haut, en mètres.
-- Plan image : `v = z·sin52° − y·cos52°`. Le pixel du rendu vaut `px = (x − x0)·ppm` et `py = (v − v0)·ppm`, avec `ppm = 224`. `x0` et `v0` sont dans le manifeste.
+- Plan image : `v = z·sin52° − y·cos52°`. Le pixel du rendu vaut `px = (x − x0)·ppm` et `py = (v − v0)·ppm`, avec `ppm = 280`. `x0` et `v0` sont dans le manifeste.
 - Écran : la carte montre 4 m de large (`MAP_VISIBLE_WIDTH`), donc `k = largeur de l'écran en dp / 4` dp par mètre. Le point visé se trouve à 45 % de la hauteur.
 - Tout cela est dans `src/features/explorer/logic/mapProjection.ts`, vérifié à 0,001 px près contre Blender.
 
@@ -231,6 +234,7 @@ Blender : node_sprites.py ──▶ sprite_pack.py ──▶ assets/explorer/spr
 - `logic/mapMarkers.ts`, `logic/occluders.ts` et `logic/ambientLayout.ts` : le placement des marqueurs, l'occultation par les monuments et la vie de la carte.
 - `tools/explorer-3d/region_tiles.py` : la cuisson de la carte. Son eau est calculée en numpy (`lib/mapwater.py`), pas par Cycles.
 - `tools/explorer-3d/region_map.py` : la région de l'île agrandie (terrain, repères), que `region_tiles.py` réutilise.
+- La scène régionale ne reprend pas les hameaux de l'île (maisons, lumières et emplacements réservés) : ses villages sont posés par `lib/towns.py`. La vue de l'île et le fond de contexte déjà rendu restent inchangés.
 - `tools/explorer-3d/lib/materials.py` (`meadow_map` : le pré) et `lib/palette.py` (couleurs du monde).
 - `tools/explorer-3d/rewater.py` : refait l'eau sur des morceaux déjà rendus, sans relancer Cycles.
 
@@ -247,12 +251,14 @@ npm run explorer:layout
 # 2. Sol : terrain, eau, monuments, décor, herbe, planches grises (≈ 60 à 80 min sur 6 fils d'un i5 portable)
 EXPLORER_TILES_PASS=sol EXPLORER_TILES_THREADS=6 EXPLORER_TILES_LOG=<sortie>/render-sol.log \
 EXPLORER_REGION_SCALE=6 EXPLORER_DROP=boulier,octaedre \
+EXPLORER_TILES_PPM=280 \
 EXPLORER_LAYOUT=tools/explorer-3d/layouts/maths-nombres.json EXPLORER_TILES_OUT=<sortie> \
 nice -n 19 blender -b --factory-startup --python-exit-code 1 -P tools/explorer-3d/region_tiles.py
 
 # 3. Planches miel du chemin parcouru, tronçon par tronçon (≈ 35 min)
 EXPLORER_TILES_PASS=planches EXPLORER_TILES_THREADS=6 EXPLORER_TILES_LOG=<sortie>/render-planches.log \
 EXPLORER_REGION_SCALE=6 EXPLORER_DROP=boulier,octaedre \
+EXPLORER_TILES_PPM=280 \
 EXPLORER_LAYOUT=tools/explorer-3d/layouts/maths-nombres.json EXPLORER_TILES_OUT=<sortie> \
 nice -n 19 blender -b --factory-startup --python-exit-code 1 -P tools/explorer-3d/region_tiles.py
 
@@ -260,8 +266,9 @@ nice -n 19 blender -b --factory-startup --python-exit-code 1 -P tools/explorer-3
 EXPLORER_TILES_OUT=<sortie> EXPLORER_LAYOUT=tools/explorer-3d/layouts/maths-nombres.json EXPLORER_REGION_SCALE=6 \
 blender -b --factory-startup --python-exit-code 1 -P tools/explorer-3d/rewater.py
 
-# 5. Tuiles WebP, manifeste et module TypeScript (retirer d'abord les anciennes tuiles)
-rm -f assets/explorer/tiles/maths-nombres/*.webp assets/explorer/tiles/maths-nombres/manifest.json
+# 5. Tuiles WebP, manifeste et module TypeScript (garder le contexte rendu à part)
+rm -f assets/explorer/tiles/maths-nombres/[0-9]*.webp assets/explorer/tiles/maths-nombres/troncon-*.webp \
+  assets/explorer/tiles/maths-nombres/sous-couche.webp assets/explorer/tiles/maths-nombres/manifest.json
 python3 -I tools/explorer-3d/tile_map.py <sortie> assets/explorer/tiles/maths-nombres \
   src/features/explorer/tiles/maths-nombres.generated.ts
 
@@ -279,7 +286,7 @@ npm run check
 **Réglages utiles :**
 
 - `EXPLORER_TILES_ZONE=x0,x1,v0,v1` limite le rendu à un rectangle du plan image, en mètres. C'est l'outil d'itération : une zone de 4 m × 3 m se rend en quelques minutes. Par défaut, la zone est `renderedRect`, tout ce que la caméra de l'app peut montrer.
-- Autres réglages : `EXPLORER_TILES_SAMPLES` (64 par défaut), `EXPLORER_TILES_CROP` (côté d'un morceau, 1600 px) et `EXPLORER_TILES_PPM` (224).
+- Autres réglages : `EXPLORER_TILES_SAMPLES` (64 par défaut), `EXPLORER_TILES_CROP` (côté d'un morceau, 1600 px) et `EXPLORER_TILES_PPM` (280).
 - `tools/explorer-3d/sprite-colors.json` reprend les couleurs des disques de `explorerArt.ts` (`map.node`, `nodeRim`, `nodeRimLocked`, `hud.ink`). Il doit rester identique au thème.
 - `<sortie>` garde les morceaux PNG 8 bits (`morceau-*.png`), `crops.json`, les `troncon-XX.png` et `segments.json`. **Garde ce dossier** : `rewater.py` en a besoin pour refaire l'eau sans relancer le rendu.
 - Lancer les rendus longs en tâche de fond suivie (journal), jamais détachés sans suivi. Un rendu par machine à la fois.

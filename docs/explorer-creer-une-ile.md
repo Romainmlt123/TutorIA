@@ -427,8 +427,8 @@ npm run explorer:clean
 
 **Le principe.** Une région listée dans `PRERENDERED_MAPS` (`src/features/explorer/tiles/index.ts`) n'a plus de carte 3D. Blender rend la carte une fois pour toutes, et React Native l'affiche en tuiles. Les autres régions gardent la carte 3D décrite plus haut.
 
-- **Caméra de Blender :** orthographique, 52° d'élévation, azimut nul, 224 px par mètre du plan image. Plan image : `x` de la carte, et `v = z·sin 52° − y·cos 52°` vers le bas, en mètres. Sans perspective, l'app retrouve chaque pixel par le calcul (`logic/mapProjection.ts`, vérifié au millième de pixel contre Blender).
-- **Ce que l'image contient :** le terrain de la région, ses repères (réduits autour de leur pied), l'eau du π immobile (la formule de l'app à t = 0), les monuments, les décors du kit, l'herbe et les planches grisées du chemin. Le ciel reste transparent.
+- **Caméra de Blender :** orthographique, 52° d'élévation, azimut nul, 280 px par mètre du plan image. Plan image : `x` de la carte, et `v = z·sin 52° − y·cos 52°` vers le bas, en mètres. Sans perspective, l'app retrouve chaque pixel par le calcul (`logic/mapProjection.ts`, vérifié au millième de pixel contre Blender).
+- **Ce que l'image contient :** le terrain de la région, ses repères (réduits autour de leur pied), l'eau du π immobile (la formule de l'app à t = 0), les monuments et décors de ses propres villages, l'herbe et les planches grisées du chemin. La scène régionale ne reprend pas les hameaux miniatures de l'île (maisons, lumières et emplacements réservés). Le ciel reste transparent.
 - **Ce que l'app pose dessus** (`RegionMapWorld`, dans un seul plan que le fil de l'interface déplace) : les tronçons miel du chemin jusqu'à l'avatar, les sprites des disques et des halos, les icônes, les étoiles, les bandeaux des villes et les boutons de 48 dp (`RegionMapMarkers`), l'avatar dans son petit Canvas (`MapAvatarView`), et la vie de la carte (`MapAmbient`) : des nuages qui dérivent sous l'île, visibles là où le rendu est transparent, et des reflets du soleil qui scintillent sur l'eau du π.
 - **Rectangle rendu :** les bornes des niveaux, plus un demi-écran de chaque côté, sur l'écran le plus haut prévu (20:9). Le défilement ne sort jamais de l'image.
 
@@ -444,6 +444,7 @@ Sans la variable de mise à jour, `mapExport.test.ts` vérifie que le fichier es
 
 ```sh
 EXPLORER_LAYOUT=tools/explorer-3d/layouts/maths-nombres.json EXPLORER_REGION_SCALE=6 EXPLORER_DROP=boulier,octaedre \
+EXPLORER_TILES_PPM=280 \
 EXPLORER_TILES_OUT=<dossier> EXPLORER_TILES_PASS=sol blender -b -P tools/explorer-3d/region_tiles.py
 # puis la même commande avec EXPLORER_TILES_PASS=planches
 python3 -I tools/explorer-3d/tile_map.py <dossier> assets/explorer/tiles/maths-nombres src/features/explorer/tiles/maths-nombres.generated.ts
@@ -465,7 +466,7 @@ python3 -I tools/explorer-3d/context_map.py <dossier-contexte> maths-nombres
 - le manifeste (`manifest.json`) et le module de l'app (`<id>.generated.ts`, un `require` statique par image, à ne jamais modifier à la main).
 - le terrain complet basse résolution, rendu à part sur une zone plus large puis assemblé par `context_map.py` sous `contexte.webp` et son module généré `<id>.context.generated.ts`.
 
-**Le manifeste :** `version`, `regionId`, `ppm` (224), `elevation` (52), `x0` et `v0` (point du plan image du pixel (0, 0)), `width` et `height` (pixels), `tile` (512), `bleed` (1), `layoutHash`, `underlay` (`file`, `factor`), `tiles` (`col`, `row`, `file`, `x`, `y`, `width`, `height`) et `doneSegments` (`gap`, `file`, `x`, `y`, `width`, `height`). `tile_map.py` refuse des planches rendues pour une autre zone ou une autre empreinte que le sol.
+**Le manifeste :** `version`, `regionId`, `ppm` (280), `elevation` (52), `x0` et `v0` (point du plan image du pixel (0, 0)), `width` et `height` (pixels), `tile` (512), `bleed` (1), `layoutHash`, `underlay` (`file`, `factor`), `tiles` (`col`, `row`, `file`, `x`, `y`, `width`, `height`) et `doneSegments` (`gap`, `file`, `x`, `y`, `width`, `height`). `tile_map.py` refuse des planches rendues pour une autre zone ou une autre empreinte que le sol.
 
 **Les sprites des niveaux**, communs à toutes les régions (`node_sprites.py`, puis `sprite_pack.py`) :
 
@@ -504,11 +505,16 @@ python3 -I tools/explorer-3d/sprite_pack.py <dossier> assets/explorer/sprites sr
 
 **Les budgets** (`src/features/explorer/tiles/budget.test.ts`) :
 
-| Élément                                      | Budget             | Nombres (17 octobre 2026) |
-| -------------------------------------------- | ------------------ | ------------------------- |
-| Une région : tuiles, sous-couche et tronçons | ≤ 2 000 000 octets | 1 153 354 octets          |
-| Tuiles d'une région                          | ≤ 100              | 85 (et 42 tronçons)       |
-| Sprites des niveaux (toutes les régions)     | ≤ 150 000 octets   | 98 896 octets             |
+| Élément                                      | Budget               | Nombres à 280 px/m |
+| -------------------------------------------- | -------------------- | ------------------ |
+| Une région : tuiles, sous-couche et tronçons | ≤ 2 600 000 octets   | 1 926 010 octets   |
+| Tuiles d'une région                          | ≤ 160                | 124 et 42 tronçons |
+| Mémoire décodée, contexte compris            | ≤ 200 000 000 octets | 153 683 468 octets |
+| Sprites des niveaux (toutes les régions)     | ≤ 150 000 octets     | 98 896 octets      |
+
+À 280 px/m et 64 échantillons, l'image assemblée du sol de Nombres mesure 5 165 × 6 085 px
+(31 429 025 pixels). Avec le contexte inchangé, la carte pèse 2 052 866 octets compressés.
+Sur le processeur de rendu, le sol a pris 2 042,6 s et les planches 1 083,4 s.
 
 Le test vérifie aussi que chaque image importée existe et qu'aucune image du dossier n'est sans usage.
 
