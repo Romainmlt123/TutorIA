@@ -1,12 +1,12 @@
 {
  "version": 1,
  "regionId": "maths-nombres",
- "ppm": 224.0,
+ "ppm": 280.0,
  "elevation": 52,
  "x0": -18.921034,
  "v0": -8.775796,
- "width": 4132,
- "height": 4868,
+ "width": 5165,
+ "height": 6085,
  "tile": 512,
  "bleed": 1,
  "layoutHash": "80ac049b017963ef",
@@ -15,15 +15,6 @@
   "factor": 4
  },
  "tiles": [
-  {
-   "col": 1,
-   "row": 0,
-   "file": "1-0.webp",
-   "x": 511,
-   "y": 0,
-   "width": 514,
-   "height": 513
-  },
   {
    "col": 2,
    "row": 0,
@@ -84,7 +75,25 @@
    "file": "8-0.webp",
    "x": 4095,
    "y": 0,
-   "width": 37,
+   "width": 514,
+   "height": 513
+  },
+  {
+   "col": 9,
+   "row": 0,
+   "file": "9-0.webp",
+   "x": 4607,
+   "y": 0,
+   "width": 514,
+   "height": 513
+  },
+  {
+   "col": 10,
+   "row": 0,
+   "file": "10-0.webp",
+   "x": 5119,
+   "y": 0,
+   "width": 46,
    "height": 513
   },
   {
@@ -156,16 +165,25 @@
    "file": "8-1.webp",
    "x": 4095,
    "y": 511,
-   "width": 37,
+   "width": 514,
    "height": 514
   },
   {
-   "col": 0,
-   "row": 2,
-   "file": "0-2.webp",
-   "x": 0,
-   "y": 1023,
-   "width": 513,
+   "col": 9,
+   "row": 1,
+   "file": "9-1.webp",
+   "x": 4607,
+   "y": 511,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 1,
+   "file": "10-1.webp",
+   "x": 5119,
+   "y": 511,
+   "width": 46,
    "height": 514
   },
   {
@@ -237,7 +255,25 @@
    "file": "8-2.webp",
    "x": 4095,
    "y": 1023,
-   "width": 37,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 9,
+   "row": 2,
+   "file": "9-2.webp",
+   "x": 4607,
+   "y": 1023,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 2,
+   "file": "10-2.webp",
+   "x": 5119,
+   "y": 1023,
+   "width": 46,
    "height": 514
   },
   {
@@ -318,7 +354,25 @@
    "file": "8-3.webp",
    "x": 4095,
    "y": 1535,
-   "width": 37,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 9,
+   "row": 3,
+   "file": "9-3.webp",
+   "x": 4607,
+   "y": 1535,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 3,
+   "file": "10-3.webp",
+   "x": 5119,
+   "y": 1535,
+   "width": 46,
    "height": 514
   },
   {
@@ -399,7 +453,25 @@
    "file": "8-4.webp",
    "x": 4095,
    "y": 2047,
-   "width": 37,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 9,
+   "row": 4,
+   "file": "9-4.webp",
+   "x": 4607,
+   "y": 2047,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 4,
+   "file": "10-4.webp",
+   "x": 5119,
+   "y": 2047,
+   "width": 46,
    "height": 514
   },
   {
@@ -480,7 +552,25 @@
    "file": "8-5.webp",
    "x": 4095,
    "y": 2559,
-   "width": 37,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 9,
+   "row": 5,
+   "file": "9-5.webp",
+   "x": 4607,
+   "y": 2559,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 5,
+   "file": "10-5.webp",
+   "x": 5119,
+   "y": 2559,
+   "width": 46,
    "height": 514
   },
   {
@@ -561,7 +651,25 @@
    "file": "8-6.webp",
    "x": 4095,
    "y": 3071,
-   "width": 37,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 9,
+   "row": 6,
+   "file": "9-6.webp",
+   "x": 4607,
+   "y": 3071,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 6,
+   "file": "10-6.webp",
+   "x": 5119,
+   "y": 3071,
+   "width": 46,
    "height": 514
   },
   {
@@ -642,7 +750,34 @@
    "file": "8-7.webp",
    "x": 4095,
    "y": 3583,
-   "width": 37,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 9,
+   "row": 7,
+   "file": "9-7.webp",
+   "x": 4607,
+   "y": 3583,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 7,
+   "file": "10-7.webp",
+   "x": 5119,
+   "y": 3583,
+   "width": 46,
+   "height": 514
+  },
+  {
+   "col": 0,
+   "row": 8,
+   "file": "0-8.webp",
+   "x": 0,
+   "y": 4095,
+   "width": 513,
    "height": 514
   },
   {
@@ -714,7 +849,34 @@
    "file": "8-8.webp",
    "x": 4095,
    "y": 4095,
-   "width": 37,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 9,
+   "row": 8,
+   "file": "9-8.webp",
+   "x": 4607,
+   "y": 4095,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 8,
+   "file": "10-8.webp",
+   "x": 5119,
+   "y": 4095,
+   "width": 46,
+   "height": 514
+  },
+  {
+   "col": 1,
+   "row": 9,
+   "file": "1-9.webp",
+   "x": 511,
+   "y": 4607,
+   "width": 514,
    "height": 514
   },
   {
@@ -724,7 +886,7 @@
    "x": 1023,
    "y": 4607,
    "width": 514,
-   "height": 261
+   "height": 514
   },
   {
    "col": 3,
@@ -733,7 +895,7 @@
    "x": 1535,
    "y": 4607,
    "width": 514,
-   "height": 261
+   "height": 514
   },
   {
    "col": 4,
@@ -742,7 +904,7 @@
    "x": 2047,
    "y": 4607,
    "width": 514,
-   "height": 261
+   "height": 514
   },
   {
    "col": 5,
@@ -751,7 +913,7 @@
    "x": 2559,
    "y": 4607,
    "width": 514,
-   "height": 261
+   "height": 514
   },
   {
    "col": 6,
@@ -760,7 +922,7 @@
    "x": 3071,
    "y": 4607,
    "width": 514,
-   "height": 261
+   "height": 514
   },
   {
    "col": 7,
@@ -769,7 +931,7 @@
    "x": 3583,
    "y": 4607,
    "width": 514,
-   "height": 261
+   "height": 514
   },
   {
    "col": 8,
@@ -777,345 +939,534 @@
    "file": "8-9.webp",
    "x": 4095,
    "y": 4607,
-   "width": 37,
-   "height": 261
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 9,
+   "row": 9,
+   "file": "9-9.webp",
+   "x": 4607,
+   "y": 4607,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 9,
+   "file": "10-9.webp",
+   "x": 5119,
+   "y": 4607,
+   "width": 46,
+   "height": 514
+  },
+  {
+   "col": 1,
+   "row": 10,
+   "file": "1-10.webp",
+   "x": 511,
+   "y": 5119,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 2,
+   "row": 10,
+   "file": "2-10.webp",
+   "x": 1023,
+   "y": 5119,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 3,
+   "row": 10,
+   "file": "3-10.webp",
+   "x": 1535,
+   "y": 5119,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 4,
+   "row": 10,
+   "file": "4-10.webp",
+   "x": 2047,
+   "y": 5119,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 5,
+   "row": 10,
+   "file": "5-10.webp",
+   "x": 2559,
+   "y": 5119,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 6,
+   "row": 10,
+   "file": "6-10.webp",
+   "x": 3071,
+   "y": 5119,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 7,
+   "row": 10,
+   "file": "7-10.webp",
+   "x": 3583,
+   "y": 5119,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 8,
+   "row": 10,
+   "file": "8-10.webp",
+   "x": 4095,
+   "y": 5119,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 9,
+   "row": 10,
+   "file": "9-10.webp",
+   "x": 4607,
+   "y": 5119,
+   "width": 514,
+   "height": 514
+  },
+  {
+   "col": 10,
+   "row": 10,
+   "file": "10-10.webp",
+   "x": 5119,
+   "y": 5119,
+   "width": 46,
+   "height": 514
+  },
+  {
+   "col": 2,
+   "row": 11,
+   "file": "2-11.webp",
+   "x": 1023,
+   "y": 5631,
+   "width": 514,
+   "height": 454
+  },
+  {
+   "col": 3,
+   "row": 11,
+   "file": "3-11.webp",
+   "x": 1535,
+   "y": 5631,
+   "width": 514,
+   "height": 454
+  },
+  {
+   "col": 4,
+   "row": 11,
+   "file": "4-11.webp",
+   "x": 2047,
+   "y": 5631,
+   "width": 514,
+   "height": 454
+  },
+  {
+   "col": 5,
+   "row": 11,
+   "file": "5-11.webp",
+   "x": 2559,
+   "y": 5631,
+   "width": 514,
+   "height": 454
+  },
+  {
+   "col": 6,
+   "row": 11,
+   "file": "6-11.webp",
+   "x": 3071,
+   "y": 5631,
+   "width": 514,
+   "height": 454
+  },
+  {
+   "col": 7,
+   "row": 11,
+   "file": "7-11.webp",
+   "x": 3583,
+   "y": 5631,
+   "width": 514,
+   "height": 454
+  },
+  {
+   "col": 8,
+   "row": 11,
+   "file": "8-11.webp",
+   "x": 4095,
+   "y": 5631,
+   "width": 514,
+   "height": 454
+  },
+  {
+   "col": 9,
+   "row": 11,
+   "file": "9-11.webp",
+   "x": 4607,
+   "y": 5631,
+   "width": 514,
+   "height": 454
+  },
+  {
+   "col": 10,
+   "row": 11,
+   "file": "10-11.webp",
+   "x": 5119,
+   "y": 5631,
+   "width": 46,
+   "height": 454
   }
  ],
  "doneSegments": [
   {
    "gap": 0,
-   "x": 1256,
-   "y": 2001,
-   "width": 235,
-   "height": 319,
+   "x": 1569,
+   "y": 2502,
+   "width": 295,
+   "height": 399,
    "file": "troncon-00.webp"
   },
   {
    "gap": 1,
-   "x": 1439,
-   "y": 1934,
-   "width": 279,
-   "height": 116,
+   "x": 1799,
+   "y": 2419,
+   "width": 349,
+   "height": 144,
    "file": "troncon-01.webp"
   },
   {
    "gap": 2,
-   "x": 1712,
-   "y": 1941,
-   "width": 276,
-   "height": 184,
+   "x": 2140,
+   "y": 2428,
+   "width": 345,
+   "height": 229,
    "file": "troncon-02.webp"
   },
   {
    "gap": 3,
-   "x": 1914,
-   "y": 2101,
-   "width": 113,
-   "height": 228,
+   "x": 2392,
+   "y": 2627,
+   "width": 142,
+   "height": 285,
    "file": "troncon-03.webp"
   },
   {
    "gap": 4,
-   "x": 1734,
-   "y": 2307,
-   "width": 269,
-   "height": 201,
+   "x": 2167,
+   "y": 2885,
+   "width": 337,
+   "height": 240,
    "file": "troncon-04.webp"
   },
   {
    "gap": 5,
-   "x": 1474,
-   "y": 2397,
-   "width": 271,
-   "height": 111,
+   "x": 1843,
+   "y": 2998,
+   "width": 339,
+   "height": 138,
    "file": "troncon-05.webp"
   },
   {
    "gap": 6,
-   "x": 1048,
-   "y": 2412,
-   "width": 461,
-   "height": 585,
+   "x": 1309,
+   "y": 3016,
+   "width": 577,
+   "height": 731,
    "file": "troncon-06.webp"
   },
   {
    "gap": 7,
-   "x": 767,
-   "y": 2909,
-   "width": 313,
-   "height": 111,
+   "x": 959,
+   "y": 3637,
+   "width": 391,
+   "height": 139,
    "file": "troncon-07.webp"
   },
   {
    "gap": 8,
-   "x": 543,
-   "y": 2915,
-   "width": 242,
-   "height": 185,
+   "x": 679,
+   "y": 3645,
+   "width": 302,
+   "height": 231,
    "file": "troncon-08.webp"
   },
   {
    "gap": 9,
-   "x": 513,
-   "y": 3082,
-   "width": 107,
-   "height": 227,
+   "x": 642,
+   "y": 3853,
+   "width": 133,
+   "height": 284,
    "file": "troncon-09.webp"
   },
   {
    "gap": 10,
-   "x": 546,
-   "y": 3288,
-   "width": 245,
-   "height": 171,
+   "x": 683,
+   "y": 4110,
+   "width": 306,
+   "height": 214,
    "file": "troncon-10.webp"
   },
   {
    "gap": 11,
-   "x": 768,
-   "y": 3388,
-   "width": 287,
-   "height": 99,
+   "x": 960,
+   "y": 4235,
+   "width": 358,
+   "height": 124,
    "file": "troncon-11.webp"
   },
   {
    "gap": 12,
-   "x": 1017,
-   "y": 3201,
-   "width": 211,
-   "height": 243,
+   "x": 1270,
+   "y": 4001,
+   "width": 265,
+   "height": 303,
    "file": "troncon-12.webp"
   },
   {
    "gap": 13,
-   "x": 1199,
-   "y": 3176,
-   "width": 844,
-   "height": 186,
+   "x": 1499,
+   "y": 3971,
+   "width": 1054,
+   "height": 231,
    "file": "troncon-13.webp"
   },
   {
    "gap": 14,
-   "x": 1989,
-   "y": 3323,
-   "width": 154,
-   "height": 261,
+   "x": 2487,
+   "y": 4154,
+   "width": 191,
+   "height": 326,
    "file": "troncon-14.webp"
   },
   {
    "gap": 15,
-   "x": 2092,
-   "y": 3539,
-   "width": 304,
-   "height": 127,
+   "x": 2615,
+   "y": 4424,
+   "width": 380,
+   "height": 159,
    "file": "troncon-15.webp"
   },
   {
    "gap": 16,
-   "x": 2385,
-   "y": 3470,
-   "width": 283,
-   "height": 188,
+   "x": 2981,
+   "y": 4337,
+   "width": 354,
+   "height": 236,
    "file": "troncon-16.webp"
   },
   {
    "gap": 17,
-   "x": 2558,
-   "y": 3249,
-   "width": 130,
-   "height": 247,
+   "x": 3197,
+   "y": 4061,
+   "width": 163,
+   "height": 310,
    "file": "troncon-17.webp"
   },
   {
    "gap": 18,
-   "x": 2568,
-   "y": 3033,
-   "width": 389,
-   "height": 233,
+   "x": 3210,
+   "y": 3794,
+   "width": 486,
+   "height": 289,
    "file": "troncon-18.webp"
   },
   {
    "gap": 19,
-   "x": 2954,
-   "y": 3039,
-   "width": 196,
-   "height": 159,
+   "x": 3689,
+   "y": 3800,
+   "width": 249,
+   "height": 218,
    "file": "troncon-19.webp"
   },
   {
    "gap": 20,
-   "x": 3134,
-   "y": 3146,
-   "width": 200,
-   "height": 79,
+   "x": 3913,
+   "y": 3935,
+   "width": 269,
+   "height": 96,
    "file": "troncon-20.webp"
   },
   {
    "gap": 21,
-   "x": 3325,
-   "y": 3041,
-   "width": 223,
-   "height": 153,
+   "x": 4157,
+   "y": 3803,
+   "width": 278,
+   "height": 207,
    "file": "troncon-21.webp"
   },
   {
    "gap": 22,
-   "x": 3477,
-   "y": 2872,
-   "width": 121,
-   "height": 200,
+   "x": 4346,
+   "y": 3591,
+   "width": 152,
+   "height": 250,
    "file": "troncon-22.webp"
   },
   {
    "gap": 23,
-   "x": 3422,
-   "y": 2721,
-   "width": 165,
-   "height": 166,
+   "x": 4277,
+   "y": 3402,
+   "width": 206,
+   "height": 209,
    "file": "troncon-23.webp"
   },
   {
    "gap": 24,
-   "x": 3072,
-   "y": 2673,
-   "width": 394,
-   "height": 97,
+   "x": 3840,
+   "y": 3342,
+   "width": 492,
+   "height": 121,
    "file": "troncon-24.webp"
   },
   {
    "gap": 25,
-   "x": 3071,
-   "y": 2566,
-   "width": 313,
-   "height": 156,
+   "x": 3839,
+   "y": 3209,
+   "width": 391,
+   "height": 196,
    "file": "troncon-25.webp"
   },
   {
    "gap": 26,
-   "x": 3036,
-   "y": 2525,
-   "width": 366,
-   "height": 79,
+   "x": 3795,
+   "y": 3158,
+   "width": 457,
+   "height": 98,
    "file": "troncon-26.webp"
   },
   {
    "gap": 27,
-   "x": 2879,
-   "y": 2461,
-   "width": 184,
-   "height": 130,
+   "x": 3599,
+   "y": 3078,
+   "width": 230,
+   "height": 161,
    "file": "troncon-27.webp"
   },
   {
    "gap": 28,
-   "x": 2776,
-   "y": 2361,
-   "width": 158,
-   "height": 146,
+   "x": 3471,
+   "y": 2952,
+   "width": 197,
+   "height": 183,
    "file": "troncon-28.webp"
   },
   {
    "gap": 29,
-   "x": 2729,
-   "y": 2219,
-   "width": 125,
-   "height": 170,
+   "x": 3412,
+   "y": 2776,
+   "width": 155,
+   "height": 212,
    "file": "troncon-29.webp"
   },
   {
    "gap": 30,
-   "x": 2731,
-   "y": 2080,
-   "width": 113,
-   "height": 141,
+   "x": 3413,
+   "y": 2602,
+   "width": 141,
+   "height": 175,
    "file": "troncon-30.webp"
   },
   {
    "gap": 31,
-   "x": 2771,
-   "y": 1957,
-   "width": 156,
-   "height": 148,
+   "x": 3464,
+   "y": 2447,
+   "width": 194,
+   "height": 185,
    "file": "troncon-31.webp"
   },
   {
    "gap": 32,
-   "x": 2872,
-   "y": 1860,
-   "width": 207,
-   "height": 142,
+   "x": 3590,
+   "y": 2326,
+   "width": 259,
+   "height": 178,
    "file": "troncon-32.webp"
   },
   {
    "gap": 33,
-   "x": 3060,
-   "y": 1845,
-   "width": 187,
-   "height": 80,
+   "x": 3825,
+   "y": 2308,
+   "width": 233,
+   "height": 99,
    "file": "troncon-33.webp"
   },
   {
    "gap": 34,
-   "x": 3194,
-   "y": 1650,
-   "width": 108,
-   "height": 235,
+   "x": 3992,
+   "y": 2065,
+   "width": 135,
+   "height": 292,
    "file": "troncon-34.webp"
   },
   {
    "gap": 35,
-   "x": 3036,
-   "y": 1591,
-   "width": 229,
-   "height": 90,
+   "x": 3794,
+   "y": 1988,
+   "width": 287,
+   "height": 114,
    "file": "troncon-35.webp"
   },
   {
    "gap": 36,
-   "x": 2887,
-   "y": 1515,
-   "width": 178,
-   "height": 135,
+   "x": 3609,
+   "y": 1894,
+   "width": 223,
+   "height": 169,
    "file": "troncon-36.webp"
   },
   {
    "gap": 37,
-   "x": 2805,
-   "y": 1408,
-   "width": 145,
-   "height": 148,
+   "x": 3506,
+   "y": 1761,
+   "width": 181,
+   "height": 186,
    "file": "troncon-37.webp"
   },
   {
    "gap": 38,
-   "x": 2786,
-   "y": 1253,
-   "width": 102,
-   "height": 174,
+   "x": 3482,
+   "y": 1567,
+   "width": 128,
+   "height": 216,
    "file": "troncon-38.webp"
   },
   {
    "gap": 39,
-   "x": 2802,
-   "y": 1125,
-   "width": 150,
-   "height": 145,
+   "x": 3503,
+   "y": 1405,
+   "width": 186,
+   "height": 183,
    "file": "troncon-39.webp"
   },
   {
    "gap": 40,
-   "x": 2891,
-   "y": 1031,
-   "width": 173,
-   "height": 133,
+   "x": 3613,
+   "y": 1289,
+   "width": 217,
+   "height": 167,
    "file": "troncon-40.webp"
   },
   {
    "gap": 41,
-   "x": 3030,
-   "y": 981,
-   "width": 286,
-   "height": 113,
+   "x": 3789,
+   "y": 1226,
+   "width": 356,
+   "height": 140,
    "file": "troncon-41.webp"
   }
  ]

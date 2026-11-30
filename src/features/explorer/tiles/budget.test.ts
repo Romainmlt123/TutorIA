@@ -8,9 +8,10 @@ import { nodeSprites, PRERENDERED_MAPS } from '.';
  * nombre, on suit donc les `require` des modules générés jusqu'aux fichiers eux-mêmes.
  */
 
-/** Poids d'une région (tuiles, sous-couche et tronçons du chemin), nombre de tuiles, poids des sprites. */
-const REGION_MAX_BYTES = 2_000_000;
-const REGION_MAX_TILES = 100;
+/** Poids compressé hors contexte, nombre de tuiles et poids décodé avec contexte. */
+const REGION_MAX_BYTES = 2_600_000;
+const REGION_MAX_TILES = 160;
+const REGION_MAX_DECODED_BYTES = 200_000_000;
 const CONTEXT_MAX_BYTES = 250_000;
 const SPRITES_MAX_BYTES = 150_000;
 
@@ -24,6 +25,32 @@ function requiredFiles(module: string): string[] {
 
 const totalBytes = (files: readonly string[]) =>
   files.reduce((sum, file) => sum + statSync(file).size, 0);
+
+function webpDimensions(file: string): [width: number, height: number] {
+  const data = readFileSync(file);
+  if (data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP') {
+    const offset = 20;
+    switch (data.toString('ascii', 12, 16)) {
+      case 'VP8 ':
+        if (data.length >= offset + 10 && data.readUIntLE(offset + 3, 3) === 0x2a019d) {
+          return [data.readUInt16LE(offset + 6) & 0x3fff, data.readUInt16LE(offset + 8) & 0x3fff];
+        }
+        break;
+      case 'VP8L':
+        if (data.length >= offset + 5 && data[offset] === 0x2f) {
+          const size = data.readUInt32LE(offset + 1);
+          return [(size & 0x3fff) + 1, ((size >>> 14) & 0x3fff) + 1];
+        }
+        break;
+      case 'VP8X':
+        if (data.length >= offset + 10) {
+          return [data.readUIntLE(offset + 4, 3) + 1, data.readUIntLE(offset + 7, 3) + 1];
+        }
+        break;
+    }
+  }
+  throw new Error(`En-tête WebP invalide : ${file}`);
+}
 
 describe.each(Object.entries(PRERENDERED_MAPS))('carte pré-rendue %s', (regionId, tiles) => {
   const files = requiredFiles(`${regionId}.generated.ts`);
@@ -53,6 +80,14 @@ describe.each(Object.entries(PRERENDERED_MAPS))('carte pré-rendue %s', (regionI
     expect(contextFiles).toHaveLength(1);
     expect(contextFiles.filter((file) => !existsSync(file))).toEqual([]);
     expect(totalBytes(contextFiles)).toBeLessThanOrEqual(CONTEXT_MAX_BYTES);
+  });
+
+  it(`tient en ${REGION_MAX_DECODED_BYTES / 1e6} Mo décodés, contexte compris`, () => {
+    const decodedBytes = allFiles.reduce((sum, file) => {
+      const [width, height] = webpDimensions(file);
+      return sum + width * height * 4;
+    }, 0);
+    expect(decodedBytes).toBeLessThanOrEqual(REGION_MAX_DECODED_BYTES);
   });
 });
 

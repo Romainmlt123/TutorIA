@@ -147,7 +147,7 @@ def flag(x, y, z_top, color, side=1):
 def balance_signes():
     parts = []
     # Droite graduée peinte en crème, posée dans l'herbe, le zéro sous le pivot. Les chiffres sont assez
-    # grands pour se lire sur la carte (vue de haut, 224 px/m), et les signes sont de vraies barres :
+    # grands pour se lire sur la carte (vue de haut, 280 px/m), et les signes sont de vraies barres :
     # un moins typographique, pas un trait d'union.
     ry = app(0, 0.29, 0)[1]
     parts.append(rounded((0, ry, 0.014), (1.66, 0.32, 0.028), paint("ruler-cream"), 0.01))

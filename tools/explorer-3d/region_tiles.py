@@ -48,7 +48,7 @@ T0 = time.time()
 LAYOUT = json.load(open(os.environ["EXPLORER_LAYOUT"]))
 OUT = os.path.realpath(os.environ["EXPLORER_TILES_OUT"])
 os.makedirs(OUT, exist_ok=True)
-PPM = float(os.environ.get("EXPLORER_TILES_PPM", "224"))
+PPM = float(os.environ.get("EXPLORER_TILES_PPM", "280"))
 SAMPLES = int(os.environ.get("EXPLORER_TILES_SAMPLES", "64"))
 THREADS = int(os.environ.get("EXPLORER_TILES_THREADS", "4"))
 CROP = int(os.environ.get("EXPLORER_TILES_CROP", "1600"))  # côté d'un morceau, en pixels
@@ -91,7 +91,7 @@ for obj in ns["kept"]:
 
 
 def map_tuft(bm, uv, x, z, r, tall=False):
-    """Touffe de la carte : brins plus courts et plus larges que sur l'île, lisibles à 224 px/m."""
+    """Touffe de la carte : brins plus courts et plus larges que sur l'île, lisibles à 280 px/m."""
     for _ in range(r.randint(5, 9) if tall else r.randint(4, 8)):
         bx, bz = x + r.uniform(-0.03, 0.03), z + r.uniform(-0.03, 0.03)
         yaw, lean = r.uniform(0, math.tau), r.uniform(0.1, 0.4) if tall else r.uniform(0.15, 0.55)
