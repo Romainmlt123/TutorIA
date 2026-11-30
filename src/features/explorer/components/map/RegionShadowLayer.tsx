@@ -1,5 +1,5 @@
 import { Fragment, useMemo } from 'react';
-import { StyleSheet } from 'react-native';
+import { PixelRatio, StyleSheet } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { explorerArt } from '@/theme/explorerArt';
@@ -11,6 +11,22 @@ import {
   type RegionShadow,
 } from '../../stylized3d/regionShadows';
 import type { MapTiles } from '../../tiles';
+
+/**
+ * Le SVG est une image de la taille de la carte et de ses îles voisines : sur Android, il occupe de
+ * la mémoire à raison de ses pixels (environ 260 millions, soit 1 Go, à pleine résolution : l'app se
+ * fermait). Il est donc dessiné à une résolution réglée d'après sa taille, pour tenir dans un budget
+ * de pixels, puis agrandi : des ombres et des contours doux n'y perdent presque rien.
+ */
+const BUDGET_PIXELS = 20_000_000;
+const MIN_RATIO = 0.15;
+
+/** Part de la résolution de l'écran à laquelle dessiner un SVG de `width` × `height` dp. */
+export function renderRatio(width: number, height: number, density: number): number {
+  const pixels = width * height * density * density;
+  if (pixels <= BUDGET_PIXELS) return 1;
+  return Math.max(MIN_RATIO, Math.sqrt(BUDGET_PIXELS / pixels));
+}
 
 const EMPTY_LAND: readonly RegionPoint[] = [];
 const EMPTY_SHADOWS: readonly RegionShadow[] = [];
@@ -84,6 +100,9 @@ export function RegionShadowLayer({ tiles, scale }: { tiles: MapTiles; scale: nu
         0,
       ) + explorerArt.regionShadow.glowWidth,
     ) || explorerArt.regionShadow.glowWidth;
+  const widthDp = (tiles.width + margin * 2) * scale;
+  const heightDp = (tiles.height + margin * 2) * scale;
+  const ratio = renderRatio(widthDp, heightDp, PixelRatio.get());
 
   if (!land.length && !shadows.length) return null;
   const landPath = pathFor(tiles, land, margin);
@@ -94,10 +113,17 @@ export function RegionShadowLayer({ tiles, scale }: { tiles: MapTiles; scale: nu
     <Svg
       testID="explorer-region-shadows"
       pointerEvents="none"
-      width={(tiles.width + margin * 2) * scale}
-      height={(tiles.height + margin * 2) * scale}
+      width={widthDp * ratio}
+      height={heightDp * ratio}
       viewBox={`0 0 ${tiles.width + margin * 2} ${tiles.height + margin * 2}`}
-      style={[styles.shadows, { left: -margin * scale, top: -margin * scale }]}>
+      style={[
+        styles.shadows,
+        {
+          left: -margin * scale,
+          top: -margin * scale,
+          transform: [{ scale: 1 / ratio }],
+        },
+      ]}>
       {land.length ? (
         <>
           <Path
@@ -134,5 +160,5 @@ export function RegionShadowLayer({ tiles, scale }: { tiles: MapTiles; scale: nu
 }
 
 const styles = StyleSheet.create({
-  shadows: { position: 'absolute', overflow: 'visible' },
+  shadows: { position: 'absolute', overflow: 'visible', transformOrigin: '0% 0%' },
 });
